@@ -1,30 +1,26 @@
-use file_associations::Component;
+use file_associations::MimeApps;
 
 #[test]
-fn test_component_lifecycle_aaa() {
-    let mut c = Component::new();
-    assert!(!c.is_ready());
-    c.init().unwrap();
-    assert!(c.is_ready());
+fn mimeapps_parse_defaults_and_candidates() {
+    // Arrange
+    let text = "[Default Applications]\ntext/html=firefox.desktop;\n\n[Added Associations]\ntext/html=lynx.desktop;\n";
+    // Act
+    let m = MimeApps::parse(text).unwrap();
+    // Assert
+    assert_eq!(m.default_app("text/html"), Some("firefox.desktop"));
+    assert_eq!(
+        m.candidates("text/html"),
+        vec!["firefox.desktop", "lynx.desktop"]
+    );
 }
 
 #[test]
-fn test_run_requires_init_aaa() {
-    let c = Component::new();
-    assert!(c.run().is_err());
-}
-
-#[test]
-fn test_run_after_init_aaa() {
-    let mut c = Component::new();
-    c.init().unwrap();
-    assert!(c.run().is_ok());
-}
-
-#[test]
-fn test_reset_then_run_fails_aaa() {
-    let mut c = Component::new();
-    c.init().unwrap();
-    c.reset();
-    assert!(c.run().is_err());
+fn set_default_persists_through_encode() {
+    // Arrange
+    let mut m = MimeApps::new();
+    // Act
+    m.set_default("image/png", "gimp.desktop");
+    let back = MimeApps::parse(&m.encode()).unwrap();
+    // Assert
+    assert_eq!(back.default_app("image/png"), Some("gimp.desktop"));
 }
