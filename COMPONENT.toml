@@ -1,7 +1,7 @@
 [component]
 name = "SigmaOS-file-associations"
 tier = 2
-stability = "scaffold"
+stability = "beta"
 language = "rust"
 description = "MIME type registry and file association manager"
 upstream = []
