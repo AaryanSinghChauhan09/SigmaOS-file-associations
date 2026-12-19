@@ -1,6 +1,6 @@
 ---
 name: sigmaos-file-associations-maintenance
-description: Maintain SigmaOS-file-associations (system): MIME type registry and file association manager
+description: "Maintain SigmaOS-file-associations (system): MIME type registry and file association manager"
 ---
 
 # SigmaOS-file-associations Maintenance & Parity Skill
