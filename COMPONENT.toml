@@ -7,7 +7,7 @@ description = "MIME type registry and file association manager"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-file-associations"]
 depends_on = []
 
 [maturity]
