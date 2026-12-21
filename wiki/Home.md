@@ -4,7 +4,7 @@ MIME type registry and file association manager
 
 ## Overview
 
-`SigmaOS-file-associations` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-file-associations` — MIME type registry and file association manager. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
