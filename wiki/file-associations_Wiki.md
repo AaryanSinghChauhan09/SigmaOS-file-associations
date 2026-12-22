@@ -4,7 +4,7 @@ MIME type registry and file association manager
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-file-associations`
 - **Maturity:** Implemented
 - **Language:** rust
 
